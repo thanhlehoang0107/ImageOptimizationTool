@@ -99,24 +99,7 @@ APP_INFO = {
     "author": "ThanhRòm"
 }
 
-def show_startup_info():
-    if not SHOW_STARTUP_INFO:
-        return
-    try:
-        import tkinter as tk
-        from tkinter import messagebox
-        root = tk.Tk()
-        root.withdraw()
-        msg = f"📁 {APP_INFO['name']}\n\n"
-        msg += f"📝 {APP_INFO['description']}\n\n"
-        msg += "✨ Tính năng:\n"
-        for f in APP_INFO['features']:
-            msg += f"  • {f}\n"
-        msg += f"\n👤 Tác giả: {APP_INFO['author']}"
-        messagebox.showinfo("Giới thiệu ứng dụng", msg)
-        root.destroy()
-    except:
-        print(f"[INFO] {APP_INFO['name']} - {APP_INFO['description']}")
+def show_startup_info(parent=None):\n    \"\"\"\n    Hiển thị hộp thoại giới thiệu ứng dụng khi khởi động.\n    Nếu có parent, dialog sẽ căn giữa trên parent.\n    \"\"\"\n    if not SHOW_STARTUP_INFO:\n        return\n    \n    msg = f\"📁 {APP_INFO['name']}\\n\\n\"\n    msg += f\"📝 {APP_INFO['description']}\\n\\n\"\n    msg += \"✨ Tính năng:\\n\"\n    for f in APP_INFO['features']:\n        msg += f\"  • {f}\\n\"\n    msg += f\"\\n👤 Tác giả: {APP_INFO['author']}\"\n    \n    if parent:\n        dialog = tk.Toplevel(parent)\n        dialog.title(\"Giới thiệu ứng dụng\")\n        dialog.transient(parent)\n        dialog.grab_set()\n        dialog.resizable(False, False)\n        \n        frame = ttk.Frame(dialog, padding=20)\n        frame.pack(fill=tk.BOTH, expand=True)\n        ttk.Label(frame, text=msg, justify=tk.LEFT, font=(\"Segoe UI\", 10)).pack(pady=10)\n        ttk.Button(frame, text=\"OK\", command=dialog.destroy, width=15).pack(pady=10)\n        \n        dialog.update_idletasks()\n        x = parent.winfo_x() + (parent.winfo_width() // 2) - (dialog.winfo_width() // 2)\n        y = parent.winfo_y() + (parent.winfo_height() // 2) - (dialog.winfo_height() // 2)\n        dialog.geometry(f\"+{x}+{y}\")\n        dialog.wait_window()\n    else:\n        messagebox.showinfo(\"Giới thiệu ứng dụng\", msg)
 # ============================================================
 
 
