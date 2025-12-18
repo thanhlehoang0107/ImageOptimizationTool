@@ -99,7 +99,40 @@ APP_INFO = {
     "author": "ThanhRòm"
 }
 
-def show_startup_info(parent=None):\n    \"\"\"\n    Hiển thị hộp thoại giới thiệu ứng dụng khi khởi động.\n    Nếu có parent, dialog sẽ căn giữa trên parent.\n    \"\"\"\n    if not SHOW_STARTUP_INFO:\n        return\n    \n    msg = f\"📁 {APP_INFO['name']}\\n\\n\"\n    msg += f\"📝 {APP_INFO['description']}\\n\\n\"\n    msg += \"✨ Tính năng:\\n\"\n    for f in APP_INFO['features']:\n        msg += f\"  • {f}\\n\"\n    msg += f\"\\n👤 Tác giả: {APP_INFO['author']}\"\n    \n    if parent:\n        dialog = tk.Toplevel(parent)\n        dialog.title(\"Giới thiệu ứng dụng\")\n        dialog.transient(parent)\n        dialog.grab_set()\n        dialog.resizable(False, False)\n        \n        frame = ttk.Frame(dialog, padding=20)\n        frame.pack(fill=tk.BOTH, expand=True)\n        ttk.Label(frame, text=msg, justify=tk.LEFT, font=(\"Segoe UI\", 10)).pack(pady=10)\n        ttk.Button(frame, text=\"OK\", command=dialog.destroy, width=15).pack(pady=10)\n        \n        dialog.update_idletasks()\n        x = parent.winfo_x() + (parent.winfo_width() // 2) - (dialog.winfo_width() // 2)\n        y = parent.winfo_y() + (parent.winfo_height() // 2) - (dialog.winfo_height() // 2)\n        dialog.geometry(f\"+{x}+{y}\")\n        dialog.wait_window()\n    else:\n        messagebox.showinfo(\"Giới thiệu ứng dụng\", msg)
+def show_startup_info(parent=None):
+    """
+    Hiển thị hộp thoại giới thiệu ứng dụng khi khởi động.
+    Nếu có parent, dialog sẽ căn giữa trên parent.
+    """
+    if not SHOW_STARTUP_INFO:
+        return
+    
+    msg = f"📁 {APP_INFO['name']}\n\n"
+    msg += f"📝 {APP_INFO['description']}\n\n"
+    msg += "✨ Tính năng:\n"
+    for f in APP_INFO['features']:
+        msg += f"  • {f}\n"
+    msg += f"\n👤 Tác giả: {APP_INFO['author']}"
+    
+    if parent:
+        dialog = tk.Toplevel(parent)
+        dialog.title("Giới thiệu ứng dụng")
+        dialog.transient(parent)
+        dialog.grab_set()
+        dialog.resizable(False, False)
+        
+        frame = ttk.Frame(dialog, padding=20)
+        frame.pack(fill=tk.BOTH, expand=True)
+        ttk.Label(frame, text=msg, justify=tk.LEFT, font=("Segoe UI", 10)).pack(pady=10)
+        ttk.Button(frame, text="OK", command=dialog.destroy, width=15).pack(pady=10)
+        
+        dialog.update_idletasks()
+        x = parent.winfo_x() + (parent.winfo_width() // 2) - (dialog.winfo_width() // 2)
+        y = parent.winfo_y() + (parent.winfo_height() // 2) - (dialog.winfo_height() // 2)
+        dialog.geometry(f"+{x}+{y}")
+        dialog.wait_window()
+    else:
+        messagebox.showinfo("Giới thiệu ứng dụng", msg)
 # ============================================================
 
 
@@ -351,6 +384,9 @@ class Application(tk.Frame):
 
         self.create_settings_vars()
         self.create_widgets()
+        
+        # Hiển thị thông báo khởi động sau khi UI tải xong
+        self.master.after(100, lambda: show_startup_info(self.master))
         
         # Tải cấu hình tự động nếu có
         if os.path.exists(SETTINGS_FILE):
